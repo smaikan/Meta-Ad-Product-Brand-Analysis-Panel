@@ -50,3 +50,5 @@ GELISTIRICI-DOKUMANTASYONU.md
 # generated ad preview captures
 /public/previews/*.png
 /public/previews/temp/
+
+.codex
