@@ -1,0 +1,10 @@
+ALTER TABLE "SavedAd" ADD COLUMN "thumbnailPath" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewCapturedAt" DATETIME;
+ALTER TABLE "SavedAd" ADD COLUMN "previewStatus" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewError" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewHtml" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewText" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewMediaJson" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewImageUrl" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewVideoUrl" TEXT;
+ALTER TABLE "SavedAd" ADD COLUMN "previewPosterUrl" TEXT;

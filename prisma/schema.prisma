@@ -1,0 +1,97 @@
+// Prisma Client üretimini ve SQLite veri modelini burada tanımlıyorum.
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "sqlite"
+  url      = env("DATABASE_URL")
+}
+
+model SavedAd {
+  id                     String   @id @default(cuid())
+  libraryAdId            String   @unique
+  pageId                 String?
+  pageName               String?
+  creativeBody           String?
+  creativeTitle          String?
+  creativeDescription    String?
+  creativeCaption        String?
+  snapshotUrl            String?
+  publisherPlatformsJson String?
+  matchedCategoriesJson  String?
+  country                String?
+  searchKeyword          String?
+  deliveryStartTime      DateTime?
+  deliveryStopTime       DateTime?
+  activeDurationDays     Int?
+  isActive               Boolean  @default(false)
+  rating                 Int?
+  note                   String?
+  tagsJson               String?
+  rawJson                String?
+  thumbnailPath          String?
+  previewCapturedAt      DateTime?
+  previewStatus          String?
+  previewError           String?
+  previewHtml            String?
+  previewText            String?
+  previewMediaJson       String?
+  previewImageUrl        String?
+  previewVideoUrl        String?
+  previewPosterUrl       String?
+  savedAt                DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+
+  @@index([pageName])
+  @@index([country])
+  @@index([savedAt])
+}
+
+model AdCategory {
+  id                  String   @id @default(cuid())
+  name                String   @unique
+  parentCategory      String?
+  includeKeywordsJson String
+  excludeKeywordsJson String?
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+}
+
+model BrandWatchItem {
+  id             String   @id @default(cuid())
+  brandName      String
+  pageIdsJson    String
+  countriesJson  String?
+  categoriesJson String?
+  notes          String?
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
+
+model SavedSearch {
+  id                     String   @id @default(cuid())
+  name                   String
+  selectedCategoriesJson String?
+  countriesJson          String?
+  languagesJson          String?
+  platformsJson          String?
+  includeWordsJson       String?
+  excludeWordsJson       String?
+  adType                 String   @default("ALL")
+  mediaType              String   @default("ALL")
+  activeStatus           String   @default("ACTIVE")
+  dateMin                DateTime?
+  dateMax                DateTime?
+  createdAt              DateTime @default(now())
+  updatedAt              DateTime @updatedAt
+}
+
+model AppSetting {
+  id        String   @id @default(cuid())
+  key       String   @unique
+  value     String
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+}
